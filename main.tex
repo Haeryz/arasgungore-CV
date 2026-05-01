@@ -1,10 +1,4 @@
-%-------------------------
-% Resume in Latex
-% Author : Aras Gungore
-% License : MIT
-%------------------------
-
-\documentclass[letterpaper,11pt]{article}
+\documentclass[letterpaper,9pt]{article}
 
 \usepackage{latexsym}
 \usepackage[empty]{fullpage}
@@ -13,7 +7,7 @@
 \usepackage[usenames,dvipsnames]{color}
 \usepackage{verbatim}
 \usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue]{hyperref}
 \usepackage{fancyhdr}
 \usepackage[english]{babel}
 \usepackage{tabularx}
@@ -21,118 +15,85 @@
 \usepackage{fontawesome}
 \input{glyphtounicode}
 
-
-%---------- FONT OPTIONS ----------
-% sans-serif
-% \usepackage[sfdefault]{FiraSans}
-% \usepackage[sfdefault]{roboto}
-% \usepackage[sfdefault]{noto-sans}
-% \usepackage[default]{sourcesanspro}
-
-% serif
-% \usepackage{CormorantGaramond}
-% \usepackage{charter}
-
-
 \pagestyle{fancy}
-\fancyhf{} % clear all header and footer fields
+\fancyhf{}
 \fancyfoot{}
 \renewcommand{\headrulewidth}{0pt}
 \renewcommand{\footrulewidth}{0pt}
 
-% Adjust margins
-\addtolength{\oddsidemargin}{-0.5in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1in}
-\addtolength{\topmargin}{-.5in}
-\addtolength{\textheight}{1.0in}
+\addtolength{\oddsidemargin}{-0.62in}
+\addtolength{\evensidemargin}{-0.62in}
+\addtolength{\textwidth}{1.24in}
+\addtolength{\topmargin}{-.62in}
+\addtolength{\textheight}{1.24in}
 
 \urlstyle{same}
 
 \raggedbottom
-\raggedright
 \setlength{\tabcolsep}{0in}
+\setlength{\parskip}{0pt}
+\linespread{1.0}
 
-% Sections formatting
 \titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+  \vspace{-3pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-3pt}]
 
-% Ensure that generate pdf is machine readable/ATS parsable
 \pdfgentounicode=1
 
-%-------------------------
-% Custom commands
-
 \newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-2pt}}
+  \item\footnotesize{
+    {#1 \vspace{0pt}}
   }
 }
 
-
 \newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+  \vspace{0pt}\item
+    \begin{tabular*}{0.99\textwidth}[t]{l@{\extracolsep{\fill}}r}
       \textbf{#1} & #2 \\
       \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
+    \end{tabular*}\vspace{0pt}
 }
-
-
-\newcommand{\resumeSubSubheading}[2]{
-    \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textit{\small#1} & \textit{\small #2} \\
-    \end{tabular*}\vspace{-7pt}
-}
-
 
 \newcommand{\resumeEducationHeading}[6]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+  \vspace{0pt}\item
+    \begin{tabular*}{0.99\textwidth}[t]{l@{\extracolsep{\fill}}r}
       \textbf{#1} & #2 \\
       \textit{\small#3} & \textit{\small #4} \\
       \textit{\small#5} & \textit{\small #6} \\
-    \end{tabular*}\vspace{-5pt}
+    \end{tabular*}\vspace{0pt}
 }
-
 
 \newcommand{\resumeProjectHeading}[2]{
-    \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+    \vspace{0pt}\item
+    \begin{tabular*}{0.99\textwidth}{l@{\extracolsep{\fill}}r}
       \small#1 & #2 \\
-    \end{tabular*}\vspace{-7pt}
+    \end{tabular*}\vspace{0pt}
 }
 
-
-\newcommand{\resumeOrganizationHeading}[4]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & \textit{\small #2} \\
-      \textit{\small#3}
-    \end{tabular*}\vspace{-7pt}
+\newcommand{\resumePublicationEntry}[6]{
+  \item\footnotesize{\raggedright
+    #1.
+    \\[0pt]\hspace*{1.2em}\textbf{#2}.
+    \\[0pt]\hspace*{1.2em}\textit{#3}. #4.
+    \\[0pt]\hspace*{1.2em}#5
+    \\[0pt]\hspace*{1.2em}\textbf{Contribution:} #6\vspace{0pt}
+  }
 }
-
-\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
 
 \renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.06in, label={}, itemsep=0pt, topsep=0pt, parsep=0pt, partopsep=0pt]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
-
-%-------------------------------------------
-%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.16in, itemsep=0pt, topsep=0pt, parsep=0pt, partopsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+\newcommand{\resumePublicationListStart}{\begin{enumerate}[leftmargin=0.14in, label=\arabic*., itemsep=2pt, topsep=0pt, parsep=0pt, partopsep=0pt]}
+\newcommand{\resumePublicationListEnd}{\end{enumerate}}
 
 \begin{document}
 
-%---------- HEADING ----------
-
 \begin{center}
-    \textbf{\Huge \scshape Muhammad Hariz Faizul Anwar} \\ \vspace{3pt}
+    \textbf{\Large \scshape Muhammad Hariz Faizul Anwar} \\ \vspace{0pt}
+    \footnotesize\textit{AI Research Fit: LLMs, VLMs, and Reinforcement Learning for practical, reliable intelligent systems} \\ \vspace{1pt}
     \small
     \faMobile \hspace{.5pt} \href{tel:6287755704083}{+62 877 557 040 83}
     $|$
@@ -147,69 +108,41 @@
     \faMapMarker \hspace{.5pt} \href{https://maps.app.goo.gl/5XbC2hS3L9QsE9kC7}{Malang, Indonesia}
 \end{center}
 
-
-
-%----------- EDUCATION -----------
-
 \section{Education}
-  \vspace{3pt}
+  \vspace{-2pt}
   \resumeSubHeadingListStart
-    
-    \resumeEducationHeading
+
+    \resumeSubheading
       {Universitas Muhammadiyah Malang
-      % \normalfont{(Admission rate: 0.09\%)}
       }{Malang, Indonesia}
-      {B.Sc. in Informatics Engineering;   \textbf{GPA: 3.9/4.00}}{Sep 2022 \textbf{--} Jun 2026}
-      {}{}
-        % \resumeSubHeadingListStart
-        % \small{\item{
-        %     % \textbf{Relevant coursework:} Materials Science, Electrical Circuits I-II, Digital System Design, Numerical Methods, Probability Theory, Electronics I-II, Signals and Systems, Electromagnetic Field Theory, Energy Conversion, System Dynamics and Control, Communication Engineering, Pattern Recognition, Introduction to Digital Signal Processing, Introduction to Digital Communications, Introduction to Database Systems, Introduction to Image Processing, Machine Vision
-        %     \textbf{National University Admission Exam (YKS):} Ranked $75^{th}$ in Mathematics and Science among ca. 2.3 million candidates with a test score of 489.92/500. (Jul 2018)}
-        %     }
-        % \resumeSubHeadingListEnd
-    
-    % \resumeSubheading
-      % {Kocaeli Science High School
-      % \normalfont{(Admission rate: 0.85\%)}
-      % }{Kocaeli, Turkey}
-      % {High School Diploma;   \textbf{GPA: 97.03/100}}{Sep 2014 \textbf{--} Jun 2018}
-    
+      {B.Sc. in Informatics Engineering;   \textbf{GPA: 3.9/4.00}}{Sep 2022 \textbf{--} April 2026 (Expected)}
+
+    \footnotesize{\item{
+        \textbf{Relevant Coursework:}{ Artificial Intelligence, Machine Learning, Natural Language Processing, Data Mining, Information Retrieval, Big Data Analytics, Statistics and Probability, Linear Algebra and Matrices}
+    }}
+
   \resumeSubHeadingListEnd
 
-
-
-%----------- SKILLS -----------
-
 \section{Skills}
-  \vspace{2pt}
+  \vspace{-2pt}
   \resumeSubHeadingListStart
-    \small{\item{
-        
-        \textbf{Languages:}{ C/C++, C\#, Java, Python, JavaScript, TypeScript, SQL, } \\ \vspace{3pt}
-        
-        \textbf{Technologies:}{ FastAPI, Node.js, React.js, MySQL, MongoDB, Git, Docker, Azure, OpenCV, PyTorch, TensorFlow} \\ \vspace{3pt}
-        
-        \textbf{Methodologies:}{ Agile, Scrum, OOP, Functional Programming, DevOps, CI/CD, TDD} \\ \vspace{3pt}
-        
+    \footnotesize{\item{
+        \textbf{Programming:}{ Python, SQL, JavaScript, TypeScript, C/C++, Java, C\#} \\
+        \textbf{Technologies:}{ PyTorch, TensorFlow, FastAPI, Transformers, Pydantic, OpenCV, Docker, Linux, Git/GitHub Actions, Azure, MongoDB, MySQL} \\
+        \textbf{Methodologies:}{ Retrieval-augmented generation (RAG), LLM fine-tuning, Reinforcement learning, experiment design, model interpretability, error analysis, literature review}
     }}
   \resumeSubHeadingListEnd
 
-
-
-%----------- EXPERIENCE -----------
-
 \section{Experience}
-  \vspace{3pt}
+  \vspace{-2pt}
   \resumeSubHeadingListStart
 
     \resumeSubheading
       {CV Indo Azka Group}{Malang, Indonesia}
       {Fullstack Developer}{Jan 2025 \textbf{--} March 2025, Internship}
         \resumeItemListStart
-            \resumeItem{Developed "Depo79" A modern e-commerce platform for construction retail using the MERN stack (MongoDB, Express, React, Node.js) and TypeScript.}
-            \resumeItem{Implemented real-time chat support using Socket.IO, secure JWT authentication, and an admin dashboard with Chart.js analytics for sales and inventory tracking.}
-            \resumeItem{Utilized Zustand for efficient state management and Chakra UI for a responsive, accessible design with dark mode support.}
-            \resumeItem{Configured GitHub Actions for Continuous Integration/Deployment (CI/CD) and successfully deployed the application to Azure Web Services.}
+            \resumeItem{Developed ``Depo79,'' an e-commerce platform for construction retail using the MERN stack and TypeScript with real-time chat (Socket.IO), JWT auth, and Chart.js analytics dashboard.}
+            \resumeItem{Utilized Zustand for state management and Chakra UI for responsive design. Configured GitHub Actions CI/CD and deployed to Azure Web Services.}
         \resumeItemListEnd
 
     \resumeSubheading
@@ -221,169 +154,52 @@
             \resumeItem{Evaluated individual progress through code reviews and logic puzzles, providing personalized feedback that improved student problem-solving skills and maintained a high course retention rate}
         \resumeItemListEnd
 
-    % \resumeSubheading
-      % {Scale AI}{San Francisco, California, United States (Remote)}
-      % {Prompt Engineer}{Mar 2023 \textbf{--} Sep 2023, Freelance}
-        % \resumeItemListStart
-            % \resumeItem{Crafted elaborate Turkish prompts for various generative AI tasks. Tailored prompts using well-defined formats such as natural language questions and structured inputs based on the task's domain to fine-tune the LLM, improving the chatbot's responses and enhancing overall performance.}
-            % \resumeItem{Provided user feedback by reviewing and scoring the chatbot's responses to ensure they align with intended chatbot behaviors and the chatbot produces accurate and contextually appropriate responses to given prompts.}
-            % \resumeItem{Engaged in collaborative meetings with cross-functional teams and project coordinators, actively seeking guidance, addressing queries, and collectively brainstorming strategies to generate higher-quality prompts.}
-        % \resumeItemListEnd
-
-    % \resumeSubheading
-    %   {Max Planck Institute for Intelligent Systems}{Stuttgart, Baden\textbf{-}Württemberg, Germany}
-    %   {Undergraduate Researcher}{Jun 2022 \textbf{--} Aug 2022, Internship}
-    %     \resumeItemListStart
-    %         \resumeItem{Engaged in collaborative research within the Robotics, Collectives and Learning subgroup at the Physical Intelligence Department with Ph.D. students \href{https://www.linkedin.com/in/sinan-ozgun-demir-981311129/}{\color{blue}Sinan Özgün Demir} and \href{https://www.linkedin.com/in/alpkaracakol/}{\color{blue}Alp Can Karacakol} on a project about 3D printing and heat-assisted magnetic programming of soft machines under the supervision of \href{https://www.linkedin.com/in/metin-sitti-0a8a712/}{\color{blue}Prof. Dr. Metin Sitti}.}
-    %         \resumeItem{Optimized a C++ ROS package for real-time conversion of 3D motion controller events to ROS messages, achieving high-frequency and buffer-free synchronization.}
-    %         \resumeItem{Developed an Arduino Mega driver to activate a laser and pressure regulator, for monitoring coil temperatures and PID tuning to control the coil currents. Established a robust ROS-Arduino communication network by integrating ROSSerial and handshaking to simulate a 3D printing and magnetic programming process with Python.}
-    %         % \resumeItem{Designed the project's system and software architecture, flowchart, and state machine diagram. Expanded G-code capabilities by incorporating spherical coordinates to specify the direction of magnetization for shape morphing.}
-    %     \resumeItemListEnd
-    
-    % \resumeSubheading
-      % {Nanonetworking Research Group, Boğaziçi University}{Istanbul, Turkey}
-      % {Undergraduate Researcher}{Oct 2021 \textbf{--} Jun 2022, Part-time}
-        % \resumeItemListStart
-            % \resumeItem{Worked on the “Design and Implementation of Molecular Communication Systems Using Index Modulation” project under the supervision of \href{https://www.linkedin.com/in/alipusane/}{\color{blue}Prof. Dr. Ali Emre Pusane}.}
-            % \resumeItem{Simulated the Brownian motion of molecules in a SISO MCvD system and predicted simulation parameters such as receiver radius, diffusion coefficient, and transmitter-receiver distance using CNNs with Keras and TensorFlow.}
-            % \resumeItem{Plotted the arrival of molecules per symbol duration in a SISO MCvD system using Binomial, Poisson, and Gaussian model approximations with MATLAB.}
-            % \resumeItem{Ran Monte Carlo simulations of the Gaussian model to encode and decode randomized binary sequences in a SISO MCvD system using BCSK modulation technique and calculated the bit error rate on Z-channel.}
-        % \resumeItemListEnd
-
-    % \vspace{20pt}
-    % \resumeSubheading
-    %   {SESTEK Speech Enabled Software Technologies}{Istanbul, Turkey}
-    %   {AI Research and Development Intern}{Jan 2022 \textbf{--} Feb 2022, Internship}
-    %     \resumeItemListStart
-    %         % \resumeItem{Executed diverse NLP tasks, including NER, POS tagging, sentiment analysis, text classification, and extractive and generative QA using transformers and Hugging Face libraries. Conducted a thorough literature review on information retrieval and reading comprehension to stay updated on SOTA ML models.}
-    %         \resumeItem{Developed a generative QA system with dense passage retrieval (DPR) and retrieval-augmented generation (RAG) techniques using the Haystack framework and PyTorch.}
-    %         \resumeItem{Worked on a Turkish open-domain QA system made by fine-tuning BERTurk and XLM-Roberta models. Tabularized exact match and F1 scores derived from DeepMind's XQuAD and various Turkish data sets.}
-    %     \resumeItemListEnd
-
-    % \resumeSubheading
-      % {Meteksan Defense Industry Inc.}{Ankara, Turkey}
-      % {Analog Design Engineering Intern}{Jul 2021 \textbf{--} Aug 2021, Internship}
-        % \resumeItemListStart
-            % \resumeItem{Designed and simulated numerous analog circuits such as voltage-mode controlled buck converter, phase-shifted full-bridge isolated DC-DC converter, and EMI filters with LTspice. Integrated these circuits and implemented a 320 W power distribution unit to be used in a radar system's power circuit board.}
-            % \resumeItem{Researched real-world compatible electronic components to be used in such circuits including GaNFETs, high-side gate drivers, and Schottky diodes.}
-            % \resumeItem{Assembled PCBs of both common and differential mode filters and used VNA Bode 100 to measure the cut-off frequencies.}
-        % \resumeItemListEnd
-    
   \resumeSubHeadingListEnd
-
-
-
-%----------- Publications -----------
 
 \section{Publications}
-  \vspace{2pt}
-  \resumeSubHeadingListStart
-    \small{\item{
-        \textbf{Paper Title:} Leveraging Retrieval-Augmented Generation to Support Legal Question Answering: Evidence from Indonesian Human Trafficking Court Decisions \\
-        \textbf{Authors:} Galih Wasis Wicaksono, Nur Putri Hidayah, Christian Sri Kusuma Aditya, Muhammad Hariz Faizul Anwar, Nizam Avif Anhari, Andiko Febriyan Praja Dewa, Herlena Fatikasari and Mutiara Anggun Puspa Insani \\
-        \textbf{Journal:} International Journal on Informatics Visualization \\
-        \textbf{Date:} Accepted (In Press)
-    }}
-    \small{\item{
-        \textbf{Paper Title:} Legal-Case LLM: An Open-Source Fine-Tuned Model for Indonesian Human Trafficking Jurisprudence \\
-        \textbf{Authors:} Muhammad Hariz Faizul Anwar, Nizam Avif Anhari, Galih Wasis Wicaksono, Nur Putri Hidayah \\
-        \textbf{Journal:} Jurnal Informatika \\
-        \textbf{Date:} Accepted (In Press)
-    }}
-    % \small{\item{
-    %     \textbf{Paper Title:} Secure Authentication in Web Applications \\
-    %     \textbf{Authors:} First Author, Muhammad Hariz Faizul Anwar \\
-    %     \textbf{Journal:} ACM Transactions on Information and System Security \\
-    %     \textbf{Date:} 2023
-    % }}
-  \resumeSubHeadingListEnd
+  \vspace{-2pt}
+  \resumePublicationListStart
+    \resumePublicationEntry
+      {Galih Wasis Wicaksono, Nur Putri Hidayah, Christian Sri Kusuma Aditya, Muhammad Hariz Faizul Anwar, Nizam Avif Anhari, Andiko Febriyan Praja Dewa, Herlena Fatikasari, and Mutiara Anggun Puspa Insani}
+      {Leveraging retrieval-augmented generation to support legal question answering: evidence from Indonesian human trafficking court decisions}
+      {International Journal on Informatics Visualization}
+      {Accepted, in press}
+      {\textbf{Dataset:} Human Trafficking Court Decisions (Indonesia) Structured Dataset (Mendeley Data V1, \href{https://doi.org/10.17632/8gtbky7r9x.1}{doi:10.17632/8gtbky7r9x.1})}
+      {Built and evaluated a RAG pipeline on 408 court decisions from 143 district courts (2023--2024). Benchmarked Gemma, LLaMA, and Qwen with ROUGE/BLEU. Best ROUGE-L 0.899 on identitas terdakwa.}
 
-
-
-%----------- PROJECTS -----------
+    \resumePublicationEntry
+      {Muhammad Hariz Faizul Anwar, Nizam Avif Anhari, Galih Wasis Wicaksono, and Nur Putri Hidayah}
+      {Legal-case LLM: an open-source fine-tuned model for Indonesian human trafficking jurisprudence}
+      {Jurnal Informatika}
+      {Accepted, in press, \href{https://doi.org/10.30595/juita.v14i1.28345}{doi:10.30595/juita.v14i1.28345}}
+      {\textbf{Model:} \href{https://huggingface.co/Haeryz/Llama-3.2-3B-FineTuned-BF16-Just-V2}{Hugging Face model card}}
+      {Curated and cleaned 408 court decisions. Generated synthetic Q\&A with Gemini 2.5 Pro and formatted JSON (role/content). Supported L4 fine-tuning and evaluated against Qwen 2.5 3B and Phi-3 3B with ROUGE, BLEU, BERTScore, BARTScore, and Citation-F1.}
+  \resumePublicationListEnd
 
 \section{Projects}
-    \vspace{3pt}
+    \vspace{-2pt}
     \resumeSubHeadingListStart
-      
       \resumeProjectHeading
-        {\textbf{Filters and Fractals} $|$ \emph{\href{https://github.com/arasgungore/filters-and-fractals}{\color{blue}GitHub}}}{}
+        {\textbf{Windows Kernel Memory Introspection Engine} $|$ \emph{\href{https://github.com/Haeryz/Apex-external-driver}{\color{blue}GitHub}}}{}
           \resumeItemListStart
-            \resumeItem{A C project which implements a variety of image processing operations that manipulate the size, filter, brightness, contrast, saturation, and other properties of PPM images from scratch and recursive fractal generation functions to model popular fractals including Mandelbrot set, Julia set, Koch curve, Barnsley fern, and Sierpinski triangle.}
+            \resumeItem{Built a WDM kernel component performing manual x64 virtual-to-physical translation (CR3, PML4, PDPT, PD, PT) with shared-memory/IOCTL interface, delivering stable page-level telemetry independent of user-mode API paths.}
+            \resumeItem{Implemented \texttt{ObRegisterCallbacks}-based handle filtering and a transparent DirectX 11 + ImGui overlay with separate memory/render loops for real-time diagnostics.}
           \resumeItemListEnd
-      
+
       \resumeProjectHeading
-        {\textbf{Chess Bot} $|$ \emph{\href{https://github.com/arasgungore/chess-bot}{\color{blue}GitHub}}}{}
+        {\textbf{Unofficial Gemini API Service Toolkit} $|$ \emph{\href{https://github.com/Haeryz/Unofficial-Gemini-API}{\color{blue}GitHub}}}{}
           \resumeItemListStart
-            \resumeItem{A C++ project in which you can play chess against an AI with a specified decision tree depth that uses alpha-beta pruning algorithm to predict the optimal move. Aside from basic moves, this mini chess engine also implements chess rules such as castling, en passant, fifty-move rule, threefold repetition, and pawn promotion.}
+            \resumeItem{Built CLI and HTTP service layers (\texttt{gemini}, \texttt{start-gemini}, \texttt{gemini-api}) with prompt/image handling, request validation, and structured JSON responses for local automation.}
+            \resumeItem{Implemented cookie-loading workflows with browser auto-discovery and a multi-strategy response parser with Pydantic output models for robust multimodal processing.}
           \resumeItemListEnd
-      
-      \resumeProjectHeading
-        {\textbf{DS\&A Projects} $|$ \emph{\href{https://github.com/arasgungore/CMPE250-projects}{\color{blue}GitHub}}}{}
-          \resumeItemListStart
-            \resumeItem{Five Java projects that apply DS\&A concepts such as discrete-event simulation using priority queues, Dijkstra's shortest path algorithm, Prim's algorithm to find the minimum spanning tree, Dinic's algorithm for maximum flow problems, and weighted job scheduling with dynamic programming to real-world problems.}
-          \resumeItemListEnd
-      
     \resumeSubHeadingListEnd
 
-
-
-%----------- RELEVANT COURSEWORK -----------
-
-% \section{Relevant Coursework}
-  % \vspace{2pt}
-  % \resumeSubHeadingListStart
-    % \small{\item{
-        % \textbf{Major coursework:}{ Materials Science, Electrical Circuits I-II, Digital System Design, Numerical Methods, Probability Theory, Electronics I-II, Signals and Systems, Electromagnetic Field Theory, Energy Conversion, System Dynamics and Control, Communication Engineering, Pattern Recognition, Introduction to Digital Signal Processing, Introduction to Digital Communications, Introduction to Database Systems, Introduction to Image Processing, Machine Vision} \\ \vspace{3pt}
-        
-        % \textbf{Minor coursework:}{ Discrete Computational Structures, Introduction to Object-Oriented Programming, Data Structures and Algorithms, Computer Organization, Fundamentals of Software Engineering}
-    % }}
-  % \resumeSubHeadingListEnd
-
-
-
-%----------- CERTIFICATES -----------
-
-% \section{Certificates}
-  % \resumeSubHeadingListStart
-    
-    % \resumeOrganizationHeading
-      % {Procter \& Gamble VIA Certificate Program}{Feb 2022}{Project Management and Personal Productivity}
-    
-  % \resumeSubHeadingListEnd
-
-
-
-%----------- ORGANIZATIONS -----------
-
-% \section{Organizations}
-  % \resumeSubHeadingListStart
-    
-    % \resumeOrganizationHeading
-      % {Institute of Electrical and Electronics Engineers (IEEE)}{Feb 2022 -- Present}{Student Member}
-    
-  % \resumeSubHeadingListEnd
-
-
-
-%----------- HOBBIES -----------
-
-% \section{Hobbies}
-  % \resumeSubHeadingListStart
-    % \small{\item{Basketball, Swimming, Fitness, Eight-ball, Horology}}
-  % \resumeSubHeadingListEnd
-
-
-
-%----------- REFERENCES -----------
-
-% \section{References}
-  % \vspace{2pt}
-  % \resumeSubHeadingListStart
-    % \item{References available upon request.}
-  % \resumeSubHeadingListEnd
-
-
-
-%-------------------------------------------
+\section{Certifications, Communication \& Interests}
+  \vspace{-2pt}
+  \resumeItemListStart
+    \resumeItem{\textbf{Certifications:} NodeJS MongoDB Developer}
+    \resumeItem{\textbf{Skills:} Teaching, Mentoring, Technical Communication, Scientific Writing}
+    \resumeItem{\textbf{Interests:} Camping, Composting, Yoga, Traveling, Fishing}
+    \resumeItem{\textbf{Spoken languages:} English (TOEIC 865), Japanese, Bahasa Indonesia (Native)}
+  \resumeItemListEnd
 \end{document}
