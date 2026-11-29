@@ -19,3 +19,7 @@ tmp/
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+
+output
+# Large presentation files (exceed GitHub 100 MB limit)
+*.pptx

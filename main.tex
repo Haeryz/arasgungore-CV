@@ -13,7 +13,14 @@
 \usepackage{tabularx}
 \usepackage{hyphenat}
 \usepackage{fontawesome}
+\usepackage{tikz}
+\usepackage{graphicx}
+% ATS: disable fi/ff/fl ligatures so words extract as plain text
+\defaultfontfeatures{Ligatures={TeX,NoCommon}}
+\setmainfont{Latin Modern Roman}[SmallCapsFont={Latin Modern Roman Caps}, BoldFeatures={SmallCapsFont={LMRoman12-Bold}}]
+\ifPDFTeX
 \input{glyphtounicode}
+\fi
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -25,7 +32,7 @@
 \addtolength{\evensidemargin}{-0.62in}
 \addtolength{\textwidth}{1.24in}
 \addtolength{\topmargin}{-.62in}
-\addtolength{\textheight}{1.24in}
+\addtolength{\textheight}{1.38in}
 
 \urlstyle{same}
 
@@ -38,7 +45,21 @@
   \vspace{-3pt}\scshape\raggedright\large
 }{}{0em}{}[\color{black}\titlerule \vspace{-3pt}]
 
+\ifPDFTeX
 \pdfgentounicode=1
+\fi
+
+\definecolor{orcidlogocol}{rgb}{0.65,0.81,0.22}
+\newcommand{\orcidIcon}{%
+  \raisebox{0.03em}{%
+    \makebox[0.95em][c]{%
+      \tikz[x=1em,y=1em,baseline=-0.5ex]{
+        \fill[orcidlogocol] (0,0) circle[radius=0.43];
+        \node[text=white,inner sep=0pt,font=\fontsize{4.6}{4.6}\selectfont\sffamily\bfseries] at (0,0.01) {iD};
+      }%
+    }%
+  }%
+}
 
 \newcommand{\resumeItem}[1]{
   \item\footnotesize{
@@ -89,23 +110,32 @@
 \newcommand{\resumePublicationListStart}{\begin{enumerate}[leftmargin=0.14in, label=\arabic*., itemsep=2pt, topsep=0pt, parsep=0pt, partopsep=0pt]}
 \newcommand{\resumePublicationListEnd}{\end{enumerate}}
 
+% ATS: no words split across lines
+% ATS: header icons are vector drawings (icons/icons.pdf), so parsers extract no junk characters
+\graphicspath{{icons/}{../icons/}{../../icons/}}
+\newcommand{\resumeIcon}[1]{\raisebox{-0.12em}{\includegraphics[height=0.8em,page=#1]{icons.pdf}}}
+
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
 \begin{document}
 
 \begin{center}
     \textbf{\Large \scshape Muhammad Hariz Faizul Anwar} \\ \vspace{0pt}
     \footnotesize\textit{AI Research Fit: LLMs, VLMs, and Reinforcement Learning for practical, reliable intelligent systems} \\ \vspace{1pt}
     \small
-    \faMobile \hspace{.5pt} \href{tel:6287755704083}{+62 877 557 040 83}
+    \resumeIcon{1}\hspace{.5pt} \href{tel:+886912442587}{+886 912 442 587}
     $|$
-    \faAt \hspace{.5pt} \href{mailto:haeriz42069@gmail.com}{haeriz42069@gmail.com}
+    \resumeIcon{2}\hspace{.5pt} \href{mailto:haeriz42069@gmail.com}{haeriz42069@gmail.com}
     $|$
-    \faLinkedinSquare \hspace{.5pt} \href{https://www.linkedin.com/in/muhammad-hariz-faizul-anwar-471241302}{LinkedIn}
+    \resumeIcon{3}\hspace{.5pt} \href{https://www.linkedin.com/in/muhammad-hariz-faizul-anwar-471241302}{LinkedIn}
     $|$
-    \faGithub \hspace{.5pt} \href{https://github.com/Haeryz}{GitHub}
+    \resumeIcon{4}\hspace{.5pt} \href{https://github.com/Haeryz}{GitHub}
     $|$
-    \faGlobe \hspace{.5pt} \href{haer}{Portfolio}
+    \resumeIcon{5}\hspace{.5pt} \href{https://orcid.org/0009-0003-3523-5846}{ORCID}
     $|$
-    \faMapMarker \hspace{.5pt} \href{https://maps.app.goo.gl/5XbC2hS3L9QsE9kC7}{Malang, Indonesia}
+    \resumeIcon{6}\hspace{.5pt} \href{https://resume-new-one.vercel.app/}{Portfolio} \\ \vspace{1pt}
+    \resumeIcon{7}\hspace{.5pt} \href{https://www.google.com/maps/search/No.+200+Sec.+1+Guiren+13th+Rd+Guiren+Dist+Tainan+City+Taiwan+711010}{No. 200, Sec. 1, Guiren 13th Rd., Guiren Dist., Tainan City, Taiwan 711010}
 \end{center}
 
 \section{Education}
@@ -113,9 +143,13 @@
   \resumeSubHeadingListStart
 
     \resumeSubheading
+      {National Yang Ming Chiao Tung University (NYCU)}{Hsinchu, Taiwan}
+      {M.Sc. in Artificial Intelligence; Institute of Computational Intelligence}{Sep 2026 \textbf{--} 2028 (Expected)}
+
+    \resumeSubheading
       {Universitas Muhammadiyah Malang
       }{Malang, Indonesia}
-      {B.Sc. in Informatics Engineering;   \textbf{GPA: 3.9/4.00}}{Sep 2022 \textbf{--} April 2026 (Expected)}
+      {B.Sc. in Informatics Engineering;   \textbf{GPA: 3.92/4.0}}{Sep 2022 \textbf{--} Apr 2026}
 
     \footnotesize{\item{
         \textbf{Relevant Coursework:}{ Artificial Intelligence, Machine Learning, Natural Language Processing, Data Mining, Information Retrieval, Big Data Analytics, Statistics and Probability, Linear Algebra and Matrices}
@@ -138,20 +172,19 @@
   \resumeSubHeadingListStart
 
     \resumeSubheading
-      {CV Indo Azka Group}{Malang, Indonesia}
-      {Fullstack Developer}{Jan 2025 \textbf{--} March 2025, Internship}
+      {National Yang Ming Chiao Tung University (NYCU)}{Hsinchu, Taiwan}
+      {Research Assistant, Computer Vision and Vision-Language Models}{Sep 2026 \textbf{--} Present}
         \resumeItemListStart
-            \resumeItem{Developed ``Depo79,'' an e-commerce platform for construction retail using the MERN stack and TypeScript with real-time chat (Socket.IO), JWT auth, and Chart.js analytics dashboard.}
-            \resumeItem{Utilized Zustand for state management and Chakra UI for responsive design. Configured GitHub Actions CI/CD and deployed to Azure Web Services.}
+            \resumeItem{\textbf{S/T:} Advance interpretable deepfake detection with vision-language models (VLMs). \textbf{A:} Reviewed M2F2-Det, CLIP, and GLIP, analyzing how prompt learning and a bridge adapter couple a CLIP image encoder with an LLM to output a forgery score plus a text explanation. \textbf{R:} Identified open gaps (single-frame input with no temporal cues, hardcoded prompt templates) that frame the research direction.}
+            \resumeItem{\textbf{S/T:} Choose a grounding backbone to localize forged regions. \textbf{A:} Compared CLIP, GLIP, YOLO-World, and LocateAnything on capabilities, backbone, image-text fusion, output format, and limitations; ran GLIP phrase-grounding demos. \textbf{R:} Delivered a model-comparison report covering fine-grained accuracy, speed, and vocabulary trade-offs.}
+            \resumeItem{\textbf{S/T:} Overcome the SFT-only training limit of grounding VLMs. \textbf{A:} Proposed a reinforcement-learning policy that rewards accurate bounding boxes and a plan to make fast multi-token prediction (MTP) decoding more reliable. \textbf{R:} Defined the next-phase research roadmap.}
         \resumeItemListEnd
 
     \resumeSubheading
       {Timedoor Academy}{Malang, Indonesia}
-      {Coding teacher}{Dec 2025 \textbf{--} Present, Part-Time}
+      {Coding teacher}{Dec 2025 \textbf{--} Jul 2026, Part-Time}
         \resumeItemListStart
-            \resumeItem{Delivered a comprehensive curriculum on Python, JavaScript, and game development to students aged 7-17, translating complex computer science concepts into engaging, age-appropriate lessons}
-            \resumeItem{Mentored classes of 10+ students through the full software development lifecycle, resulting in 100\% of participants completing functional capstone projects such as interactive websites and mobile apps}
-            \resumeItem{Evaluated individual progress through code reviews and logic puzzles, providing personalized feedback that improved student problem-solving skills and maintained a high course retention rate}
+            \resumeItem{Taught Python, JavaScript, and game development to students aged 7-17 and mentored classes of 10+ students, with 100\% of participants completing functional capstone projects.}
         \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -163,7 +196,7 @@
       {Galih Wasis Wicaksono, Nur Putri Hidayah, Christian Sri Kusuma Aditya, Muhammad Hariz Faizul Anwar, Nizam Avif Anhari, Andiko Febriyan Praja Dewa, Herlena Fatikasari, and Mutiara Anggun Puspa Insani}
       {Leveraging retrieval-augmented generation to support legal question answering: evidence from Indonesian human trafficking court decisions}
       {International Journal on Informatics Visualization}
-      {Accepted, in press}
+      {Published, \href{https://www.joiv.org/index.php/joiv/article/view/4760}{article}}
       {\textbf{Dataset:} Human Trafficking Court Decisions (Indonesia) Structured Dataset (Mendeley Data V1, \href{https://doi.org/10.17632/8gtbky7r9x.1}{doi:10.17632/8gtbky7r9x.1})}
       {Built and evaluated a RAG pipeline on 408 court decisions from 143 district courts (2023--2024). Benchmarked Gemma, LLaMA, and Qwen with ROUGE/BLEU. Best ROUGE-L 0.899 on identitas terdakwa.}
 
@@ -182,15 +215,15 @@
       \resumeProjectHeading
         {\textbf{Windows Kernel Memory Introspection Engine} $|$ \emph{\href{https://github.com/Haeryz/Apex-external-driver}{\color{blue}GitHub}}}{}
           \resumeItemListStart
-            \resumeItem{Built a WDM kernel component performing manual x64 virtual-to-physical translation (CR3, PML4, PDPT, PD, PT) with shared-memory/IOCTL interface, delivering stable page-level telemetry independent of user-mode API paths.}
-            \resumeItem{Implemented \texttt{ObRegisterCallbacks}-based handle filtering and a transparent DirectX 11 + ImGui overlay with separate memory/render loops for real-time diagnostics.}
+            \resumeItem{\textbf{S/T:} Examine Windows x64 address-space isolation. \textbf{A:} Built a kernel/user-mode prototype for page-table walks, physical reads, named-section IPC, bounded commands, and validation. \textbf{R:} Created a repeatable low-level diagnostics workflow.}
+            \resumeItem{\textbf{S/T:} Expose live state without coupling acquisition to presentation. \textbf{A:} Added callback-based handle controls, synchronized snapshots, and a separate D3D11/ImGui layer. \textbf{R:} Delivered a responsive observability harness for user-mode analysis.}
           \resumeItemListEnd
 
       \resumeProjectHeading
-        {\textbf{Unofficial Gemini API Service Toolkit} $|$ \emph{\href{https://github.com/Haeryz/Unofficial-Gemini-API}{\color{blue}GitHub}}}{}
+        {\textbf{MektekCRM} $|$ \emph{\href{https://github.com/Haeryz/nextcrm-app.git}{\color{blue}GitHub}} $|$ \emph{\href{https://mektek-bice.vercel.app/}{\color{blue}Live}}}{}
           \resumeItemListStart
-            \resumeItem{Built CLI and HTTP service layers (\texttt{gemini}, \texttt{start-gemini}, \texttt{gemini-api}) with prompt/image handling, request validation, and structured JSON responses for local automation.}
-            \resumeItem{Implemented cookie-loading workflows with browser auto-discovery and a multi-strategy response parser with Pydantic output models for robust multimodal processing.}
+            \resumeItem{Built a localized Next.js/TypeScript CRM for automotive service operations, combining a public customer catalog and service-status flow with authenticated staff order entry and an admin analytics dashboard.}
+            \resumeItem{Implemented Prisma/PostgreSQL workflows for service orders, catalog inventory, customer accounts, payments, and finance with capability-based authorization; integrated Midtrans checkout and Baileys WhatsApp notifications.}
           \resumeItemListEnd
     \resumeSubHeadingListEnd
 
@@ -199,7 +232,6 @@
   \resumeItemListStart
     \resumeItem{\textbf{Certifications:} NodeJS MongoDB Developer}
     \resumeItem{\textbf{Skills:} Teaching, Mentoring, Technical Communication, Scientific Writing}
-    \resumeItem{\textbf{Interests:} Camping, Composting, Yoga, Traveling, Fishing}
     \resumeItem{\textbf{Spoken languages:} English (TOEIC 865), Japanese, Bahasa Indonesia (Native)}
   \resumeItemListEnd
 \end{document}

@@ -1,0 +1,22 @@
+% Source for icons.pdf (one icon per page). Rebuild with:
+%   xelatex icons_src.tex && mgs -q -dNOPAUSE -dBATCH -dNoOutputFonts -sDEVICE=pdfwrite -sOutputFile=icons.pdf icons_src.pdf
+% -dNoOutputFonts converts the glyphs to vector outlines, so the icons render but produce no
+% extractable text (ATS parsers see nothing for them).
+% Page order: 1 phone, 2 email, 3 LinkedIn, 4 GitHub, 5 ORCID, 6 portfolio/globe, 7 location
+\documentclass[border=0pt]{standalone}
+\usepackage{fontawesome}
+\usepackage{tikz}
+\definecolor{orcidlogocol}{rgb}{0.65,0.81,0.22}
+\standaloneenv{faic}
+\begin{document}
+\begin{faic}\faMobile\end{faic}
+\begin{faic}\faAt\end{faic}
+\begin{faic}\faLinkedinSquare\end{faic}
+\begin{faic}\faGithub\end{faic}
+\begin{faic}\tikz[x=1em,y=1em]{
+  \fill[orcidlogocol] (0,0) circle[radius=0.43];
+  \node[text=white,inner sep=0pt,font=\fontsize{4.6}{4.6}\selectfont\sffamily\bfseries] at (0,0.01) {iD};
+}\end{faic}
+\begin{faic}\faGlobe\end{faic}
+\begin{faic}\faMapMarker\end{faic}
+\end{document}
