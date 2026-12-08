@@ -173,7 +173,7 @@
 
     \resumeSubheading
       {National Yang Ming Chiao Tung University (NYCU)}{Hsinchu, Taiwan}
-      {Research Assistant, Computer Vision and Vision-Language Models}{Sep 2026 \textbf{--} Present}
+      {Research Assistant, Computer Vision and Vision-Language Models; Advisor: Prof. Jun-Wei Hsieh}{Sep 2026 \textbf{--} Present}
         \resumeItemListStart
             \resumeItem{\textbf{S:} NVIDIA's SFT-only LocateAnything-3B grounding VLM falls back from fast parallel to slow token-by-token box decoding on 19\% of COCO boxes. \textbf{T:} Cut fallbacks without losing accuracy. \textbf{A:} Built a constrained box decoder with fallback tracking; LoRA-tuned via self-distillation, GRPO reinforcement learning, certainty forcing, and verify-instead-of-replace decoding; ran ablations on 10 benchmarks over 3 seeds. \textbf{R:} Cut slow decoding on all 10 benchmarks (COCO 18.6\% to 10.9\%) and raised F1 on COCO (52.4 to 54.0), Dense200 (60.8 to 65.2), SROIE (39.3 to 41.9).}
             \resumeItem{\textbf{S:} DeepEyes (ICLR 2026) trains ``thinking with images'' with RL on a 7B VLM, too large for one 24 GB GPU. \textbf{T:} Reproduce it on a single GPU. \textbf{A:} Ported it to Qwen3-VL-2B (3.5x smaller), cut rollouts from 256 x 16 to 32 x 8, used a smaller LLM judge, and mapped Qwen3-VL's 0--1000 grid boxes to pixels. \textbf{R:} DeepEyes-2B beat its base on every V* and HR-Bench metric (V* overall 80.1 to 86.9).}
