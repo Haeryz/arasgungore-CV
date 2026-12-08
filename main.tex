@@ -152,7 +152,7 @@
       {B.Sc. in Informatics Engineering;   \textbf{GPA: 3.92/4.0}}{Sep 2022 \textbf{--} Apr 2026}
 
     \footnotesize{\item{
-        \textbf{Relevant Coursework:}{ Artificial Intelligence, Machine Learning, Natural Language Processing, Data Mining, Information Retrieval, Big Data Analytics, Statistics and Probability, Linear Algebra and Matrices}
+        \textbf{Relevant Coursework:}{ Artificial Intelligence, Machine Learning, Natural Language Processing, Information Retrieval, Statistics, Linear Algebra}
     }}
 
   \resumeSubHeadingListEnd
@@ -175,18 +175,17 @@
       {National Yang Ming Chiao Tung University (NYCU)}{Hsinchu, Taiwan}
       {Research Assistant, Computer Vision and Vision-Language Models}{Sep 2026 \textbf{--} Present}
         \resumeItemListStart
-            \resumeItem{\textbf{Situation:} NVIDIA's LocateAnything-3B grounding VLM is trained with supervised fine-tuning (SFT) only and falls back from fast parallel box decoding to slow token-by-token decoding on 19\% of COCO boxes (37\% on HumanRef). \textbf{Task:} Make parallel boxes succeed more often without losing accuracy. \textbf{Action:} Built a constrained box decoder with fallback tracking, then LoRA-tuned the model with self-distillation, GRPO reinforcement learning, certainty forcing, and verify-instead-of-replace decoding; ran ablations on 10 benchmarks over 3 seeds. \textbf{Result:} Cut the slow-decoding rate on all 10 benchmarks (COCO 18.6\% to 10.9\%, HumanRef 37.2\% to 26.9\%) and raised F1 on COCO (52.4 to 54.0), Dense200 (60.8 to 65.2), and SROIE (39.3 to 41.9).}
-            \resumeItem{\textbf{Situation:} DeepEyes (ICLR 2026) trains ``thinking with images'' with RL on a 7B VLM, a setup that does not fit one 24 GB GPU. \textbf{Task:} Reproduce it on a single GPU. \textbf{Action:} Ported it to Qwen3-VL-2B (3.5x smaller), cut rollouts from 256 prompts x 16 to 32 x 8, used a smaller LLM judge, and rescaled Qwen3-VL's 0--1000 grid boxes to pixel space before cropping. \textbf{Result:} DeepEyes-2B beat its base model on every V* and HR-Bench metric (V* overall 80.1 to 86.9; HR-Bench 4K 70.8 to 76.1).}
-            \resumeItem{\textbf{Situation:} VLM anomaly reasoners (AD-FM, DeepEyes) judge a product from one region picked at a glance, so small defects read as normal. \textbf{Task:} Build a small VLM that looks closer and compares against a normal reference image. \textbf{Action:} Designed paired zoom-in (query and reference crops) for multi-stage reasoning, trained with cold-start SFT and RL with a defect-coverage zoom reward, raised the input to 1.6 MP, and added a trained recovery look. \textbf{Result:} The 2B model reached 76.09 average on the MMAD industrial benchmark, above 7B AD-FM (73.15) and GPT-4.1 (71.60).}
-            \resumeItem{\textbf{Situation:} Accuracy gains did not show why the models still failed. \textbf{Task:} Locate the remaining errors. \textbf{Action:} Ran error analysis on 6,674 MMAD test images and 10 grounding benchmarks, plus an input-size and GPU-memory study. \textbf{Result:} Found the zoom missed the defect on 37\% of anomalous images and the model never looked twice; 4x input pixels cut zoom misses by 17\% (1,073 to 887); 73\% of grounding errors were missed objects or boxes on empty regions.}
-            \resumeItem{\textbf{Situation:} Each project needed a clear gap in recent VLM reasoning and deepfake-defense work. \textbf{Task:} Assess the state of the art. \textbf{Action:} Reviewed and presented papers at weekly lab meetings (M2F2-Det, CLIP, GLIP, FaceShield, DeepEyes, EGVLR, Sherlock), summarizing novelties and limitations. \textbf{Result:} Turned their gaps into project next steps, e.g. adapting Sherlock-style self-correction to defect recovery.}
+            \resumeItem{\textbf{S:} NVIDIA's SFT-only LocateAnything-3B grounding VLM falls back from fast parallel to slow token-by-token box decoding on 19\% of COCO boxes. \textbf{T:} Cut fallbacks without losing accuracy. \textbf{A:} Built a constrained box decoder with fallback tracking; LoRA-tuned via self-distillation, GRPO reinforcement learning, certainty forcing, and verify-instead-of-replace decoding; ran ablations on 10 benchmarks over 3 seeds. \textbf{R:} Cut slow decoding on all 10 benchmarks (COCO 18.6\% to 10.9\%) and raised F1 on COCO (52.4 to 54.0), Dense200 (60.8 to 65.2), SROIE (39.3 to 41.9).}
+            \resumeItem{\textbf{S:} DeepEyes (ICLR 2026) trains ``thinking with images'' with RL on a 7B VLM, too large for one 24 GB GPU. \textbf{T:} Reproduce it on a single GPU. \textbf{A:} Ported it to Qwen3-VL-2B (3.5x smaller), cut rollouts from 256 x 16 to 32 x 8, used a smaller LLM judge, and mapped Qwen3-VL's 0--1000 grid boxes to pixels. \textbf{R:} DeepEyes-2B beat its base on every V* and HR-Bench metric (V* overall 80.1 to 86.9).}
+            \resumeItem{\textbf{S:} VLM anomaly reasoners (AD-FM, DeepEyes) judge from one region picked at a glance, so small defects read as normal. \textbf{T:} Build a small VLM that looks closer against a normal reference. \textbf{A:} Designed paired zoom-in (query and reference crops) with cold-start SFT and RL; after error analysis showed 37\% of zooms missed the defect, raised input to 1.6 MP (misses down 17\%) and added a recovery look. \textbf{R:} The 2B model reached 76.09 average on the MMAD industrial benchmark, above 7B AD-FM (73.15) and GPT-4.1 (71.60).}
+            \resumeItem{\textbf{S/T:} Find research gaps. \textbf{A:} Gave weekly lab paper reviews (FaceShield, DeepEyes, EGVLR, Sherlock). \textbf{R:} Turned limitations into next steps.}
         \resumeItemListEnd
 
     \resumeSubheading
       {Timedoor Academy}{Malang, Indonesia}
       {Coding teacher}{Dec 2025 \textbf{--} Jul 2026, Part-Time}
         \resumeItemListStart
-            \resumeItem{Taught Python, JavaScript, and game development to students aged 7-17 and mentored classes of 10+ students, with 100\% of participants completing functional capstone projects.}
+            \resumeItem{Taught Python, JavaScript, and game development to students aged 7-17 in classes of 10+; 100\% completed functional capstone projects.}
         \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -225,7 +224,6 @@
         {\textbf{MektekCRM} $|$ \emph{\href{https://github.com/Haeryz/nextcrm-app.git}{\color{blue}GitHub}} $|$ \emph{\href{https://mektek-bice.vercel.app/}{\color{blue}Live}}}{}
           \resumeItemListStart
             \resumeItem{Built a localized Next.js/TypeScript CRM for automotive service operations, combining a public customer catalog and service-status flow with authenticated staff order entry and an admin analytics dashboard.}
-            \resumeItem{Implemented Prisma/PostgreSQL workflows for service orders, catalog inventory, customer accounts, payments, and finance with capability-based authorization; integrated Midtrans checkout and Baileys WhatsApp notifications.}
           \resumeItemListEnd
     \resumeSubHeadingListEnd
 
